@@ -7,7 +7,7 @@ export function RippleField() {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const CELL = 16;
+    const CELL = 22;
     let cols = 0, rows = 0, a = new Float32Array(0), b = new Float32Array(0), w = 0, h = 0, raf = 0;
     const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue("--ink").trim();
@@ -29,9 +29,9 @@ export function RippleField() {
     let lx = 0, ly = 0;
     const onMove = (e: PointerEvent) => {
       const d = Math.hypot(e.clientX - lx, e.clientY - ly);
-      if (d > 6) { drop(e.clientX, e.clientY, Math.min(220, 40 + d * 4), 1); lx = e.clientX; ly = e.clientY; }
+      if (d > 6) { drop(e.clientX, e.clientY, Math.min(90, 20 + d * 1.5), 1); lx = e.clientX; ly = e.clientY; }
     };
-    const onDown = (e: PointerEvent) => drop(e.clientX, e.clientY, 900, 3);
+    const onDown = (e: PointerEvent) => drop(e.clientX, e.clientY, 300, 2);
     resize();
     addEventListener("resize", resize);
     addEventListener("pointermove", onMove);
@@ -39,19 +39,19 @@ export function RippleField() {
     let t = 0;
     const step = () => {
       t++;
-      if (t % 90 === 0) drop(Math.random() * w, Math.random() * h, 400, 2);
       for (let y = 1; y < rows - 1; y++) for (let x = 1; x < cols - 1; x++) {
         const i = y * cols + x;
-        b[i] = ((a[i - 1]! + a[i + 1]! + a[i - cols]! + a[i + cols]!) / 2 - b[i]!) * 0.965;
+        b[i] = ((a[i - 1]! + a[i + 1]! + a[i - cols]! + a[i + cols]!) / 2 - b[i]!) * 0.94;
       }
       const tmp = a; a = b; b = tmp;
       ctx.clearRect(0, 0, w, h);
       for (let y = 1; y < rows - 1; y++) for (let x = 1; x < cols - 1; x++) {
         const v = a[y * cols + x]!;
         const amp = Math.min(1, Math.abs(v) / 60);
-        const r = 0.6 + amp * 2.4;
-        ctx.globalAlpha = 0.1 + amp * 0.45;
-        ctx.fillStyle = amp > 0.25 ? blue : ink;
+        if (amp < 0.04) continue;
+        const r = 0.8 + amp * 2;
+        ctx.globalAlpha = amp * 0.35;
+        ctx.fillStyle = blue; void ink;
         // slight refraction offset gives the surface a liquid feel
         const ox = (a[y * cols + x + 1]! - a[y * cols + x - 1]!) * 0.04;
         const oy = (a[(y + 1) * cols + x]! - a[(y - 1) * cols + x]!) * 0.04;

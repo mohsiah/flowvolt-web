@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RippleField } from "@/components/RippleField";
-import { HudCursor } from "@/components/HudCursor";
 import { HeroSchematic } from "@/components/HeroSchematic";
 import { ProductAssemble } from "@/components/ProductAssemble";
 
@@ -64,9 +63,9 @@ function Ticker() {
   const items = ["Non-invasive", "Clip-on install", "Zone-level alerts", "Persistent-anomaly detection", "Built for managed buildings", "Evidence + confidence", "Student-led · YOUVA"];
   const row = [...items, ...items];
   return (
-    <div className="overflow-hidden border-y border-ink bg-ink py-3 text-background">
+    <div className="overflow-hidden bg-primary py-3 text-primary-foreground">
       <div className="marquee flex w-max gap-10 font-mono text-xs uppercase tracking-[0.2em]">
-        {row.map((t, i) => <span key={i} className="flex items-center gap-10">{t}<span className="text-primary">✦</span></span>)}
+        {row.map((t, i) => <span key={i} className="flex items-center gap-10">{t}<span className="opacity-60">✦</span></span>)}
       </div>
     </div>
   );
@@ -77,7 +76,6 @@ function Index() {
     <div className="relative min-h-screen overflow-x-clip">
       <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-20" />
       <RippleField />
-      <HudCursor />
 
       <header className="sticky top-0 z-30 border-b border-ink bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
@@ -106,8 +104,8 @@ function Index() {
               A non-invasive water-network monitoring system for apartment buildings, housing societies and managed properties. It clips on from the outside and tells your maintenance team which zone to inspect first.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#flowvolt" className="group inline-flex h-12 items-center gap-3 bg-ink px-6 font-mono text-xs uppercase tracking-[0.16em] text-background transition hover:bg-primary">How FlowVolt works <span className="transition group-hover:translate-x-1">→</span></a>
-              <a href="#about" className="inline-flex h-12 items-center border border-ink px-6 font-mono text-xs uppercase tracking-[0.16em] transition hover:bg-ink hover:text-background">About YOUVA</a>
+              <a href="#flowvolt" className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary px-7 font-mono text-xs uppercase tracking-[0.16em] text-background transition hover:bg-ink">How FlowVolt works <span className="transition group-hover:translate-x-1">→</span></a>
+              <a href="#about" className="inline-flex h-12 items-center rounded-full border border-ink px-7 font-mono text-xs uppercase tracking-[0.16em] transition hover:bg-ink hover:text-background">About YOUVA</a>
             </div>
           </div>
           <HeroSchematic />
@@ -115,7 +113,7 @@ function Index() {
         <h1 className="flex items-end justify-between border-t border-ink pt-4 font-display text-[19vw] leading-[0.78] font-bold tracking-[-0.06em] lg:text-[16.5rem]">
           <span>Flow<span className="text-stroke">Volt</span></span>
         </h1>
-        <p className="mt-4 pb-10 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">↳ Move your cursor — the water responds. Click to make a splash.</p>
+        <p className="mt-4 pb-10 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">↳ Move your cursor gently — the water follows.</p>
       </section>
       <Ticker />
 
@@ -136,7 +134,7 @@ function Index() {
               ["1.5–3%", "more energy per unit of water for every 1% lost as NRW, in Europe and Central Asia.", "World Bank, 2025", SOURCES[2][1]],
             ].map(([n, t, src, href], i) => (
               <Reveal key={n}>
-                <div className="border border-ink bg-background p-6 transition hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--ink)]">
+                <div className="rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="flex items-baseline justify-between">
                     <span className="font-display text-5xl font-semibold text-primary">{n}</span>
                     <span className="font-mono text-[10px] text-muted-foreground">0{i + 1}</span>
@@ -162,12 +160,12 @@ function Index() {
         </div>
         <div id="how"><ProductAssemble /></div>
         <div className="mx-auto grid max-w-6xl gap-8 px-6 pb-28 md:grid-cols-2">
-          <Reveal className="border border-ink bg-background p-8">
+          <Reveal className="rounded-2xl border border-border bg-card p-8 shadow-sm">
             <h3 className="font-display text-2xl font-semibold">Why we are building FlowVolt</h3>
             <p className="mt-4 leading-relaxed text-muted-foreground">Hidden leaks can remain unnoticed until they cause high water bills, dampness, property damage, pressure problems, or expensive emergency repairs. Existing monitoring solutions can be costly, difficult to install, designed for individual homes, or dependent on specialist equipment.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">FlowVolt is being developed as a practical alternative for multi-zone buildings: an external, low-disruption monitoring system that can be installed across several pipe sections and used by ordinary building maintenance teams.</p>
           </Reveal>
-          <Reveal className="border border-dashed border-ink bg-background/70 p-8">
+          <Reveal className="rounded-2xl border border-dashed border-line bg-card/70 p-8">
             <span className="label-mono text-destructive">! What FlowVolt does not do</span>
             <p className="mt-4 leading-relaxed">FlowVolt is not intended to replace a professional inspection or claim an exact leak location. Its purpose is to provide an early warning and help maintenance teams know where to begin investigating.</p>
             <ul className="mt-6 space-y-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
@@ -198,14 +196,14 @@ function Index() {
       {/* Team */}
       <section id="team" className="mx-auto max-w-6xl px-6 py-28">
         <SectionHead id="004" tag="Team YOUVA" title="A student-led team solving practical problems." />
-        <div className="mt-12 grid gap-px border border-ink bg-ink md:grid-cols-2">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {[
             "Team YOUVA is a student-led innovation team focused on solving practical problems through technology, research, and thoughtful design. In the future, it will expand into economics, STEM, and entrepreneurship, becoming a launchpad for millions of dreams.",
             "We believe that the best ideas are not always the most complicated. They are the ones that understand a real problem, use evidence carefully, and create solutions that people can actually use.",
             "Our goal is not only to make a difference, but to build something sustainable enough to reach the people who need it. Even the strongest idea has limited value if it cannot attract a paying client or create a viable path forward. That is what we train ourselves for: turning meaningful ideas into solutions that people trust, use, and are willing to support.",
             "As a team, we combine curiosity, engineering, research, creativity, and persistence. We are learning by building, testing, questioning our assumptions, and improving our ideas step by step.",
           ].map((t, i) => (
-            <Reveal key={i} className="bg-background p-8 transition hover:bg-accent">
+            <Reveal key={i} className="rounded-2xl border border-border bg-card p-8 transition hover:border-primary/40">
               <span className="font-mono text-[11px] text-primary">0{i + 1}</span>
               <p className="mt-3 leading-relaxed text-muted-foreground">{t}</p>
             </Reveal>
@@ -215,7 +213,7 @@ function Index() {
 
       {/* Goal */}
       <section id="goal" className="mx-auto max-w-6xl px-6 py-28">
-        <Reveal className="bg-ink p-10 text-background md:p-16">
+        <Reveal className="rounded-3xl bg-ink p-10 text-background md:p-16">
           <span className="label-mono text-background/60">// Final Goal</span>
           <p className="mt-6 font-display text-2xl font-medium leading-snug md:text-4xl">Our final goal is to make practical innovation reachable: to build sustainable technology that helps people protect essential resources, improves the way buildings are managed, and gives young people a launchpad for turning meaningful ideas into real ventures.</p>
           <p className="mt-8 max-w-2xl leading-relaxed text-background/70">FlowVolt is our first step toward that goal. Through YOUVA, we are building technology that is practical enough to use, intelligent enough to help, and honest enough to earn trust.</p>

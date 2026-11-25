@@ -37,13 +37,13 @@
 
 :root {
   --radius: 2px;
-  --background: oklch(0.965 0.006 95);
+  --background: oklch(0.978 0.01 85);
   --foreground: oklch(0.18 0.02 255);
-  --card: oklch(0.985 0.004 95 / 0.85);
+  --card: oklch(0.995 0.004 85 / 0.9);
   --card-foreground: oklch(0.18 0.02 255);
   --popover: oklch(0.985 0.004 95);
   --popover-foreground: oklch(0.18 0.02 255);
-  --primary: oklch(0.52 0.2 258);
+  --primary: oklch(0.56 0.15 242);
   --primary-foreground: oklch(0.98 0.005 95);
   --secondary: oklch(0.92 0.01 95);
   --secondary-foreground: oklch(0.18 0.02 255);
@@ -101,8 +101,8 @@
 
 @utility bg-grid {
   background-image:
-    linear-gradient(color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in oklab, var(--ink) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 3.5%, transparent) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
