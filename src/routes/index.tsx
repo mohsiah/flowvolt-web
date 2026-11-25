@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HeroSchematic } from "@/components/HeroSchematic";
 import { ProductAssemble } from "@/components/ProductAssemble";
+import { CurrentLines } from "@/components/CurrentLines";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,6 +62,7 @@ function SectionHead({ id, tag, title }: { id: string; tag: string; title: strin
 function Index() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
+      <CurrentLines />
 
       <header className="sticky top-0 z-30 border-b border-ink bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
