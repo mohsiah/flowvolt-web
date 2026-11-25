@@ -8,9 +8,9 @@ export function HeroSchematic() {
           <path d="M0 238H600M0 262H600" strokeOpacity=".25" strokeDasharray="2 6" />
         </g>
         {/* flow particles */}
-        {Array.from({ length: 9 }, (_, i) => (
+        {Array.from({ length: 4 }, (_, i) => (
           <circle key={i} r="2.5" cy="250" fill="var(--primary)">
-            <animate attributeName="cx" from="-20" to="620" dur="3.6s" begin={`${i * 0.4}s`} repeatCount="indefinite" />
+            <animate attributeName="cx" from="-20" to="620" dur="9s" begin={`${i * 2.25}s`} repeatCount="indefinite" />
           </circle>
         ))}
         {/* clamp */}
@@ -19,10 +19,8 @@ export function HeroSchematic() {
           <rect x="262" y="208" width="76" height="22" fill="var(--ink)" />
           <circle cx="300" cy="275" r="8" stroke="var(--primary)" strokeWidth="1.5" />
           <circle cx="300" cy="275" r="2.5" fill="var(--primary)">
-            <animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite" />
           </circle>
           <circle cx="300" cy="250" r="90" stroke="var(--primary)" strokeOpacity=".35" strokeDasharray="3 5">
-            <animateTransform attributeName="transform" type="rotate" from="0 300 250" to="360 300 250" dur="30s" repeatCount="indefinite" />
           </circle>
         </g>
         {/* leader lines */}

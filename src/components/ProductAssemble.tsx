@@ -36,7 +36,7 @@ function Placeholder({ view }: { view: number }) {
       <rect x="0" y="180" width="420" height="60" fill={`url(#p${view})`} />
       <rect x="140" y="150" width="140" height="120" rx="10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="1.5" />
       <circle cx="210" cy="210" r="22" fill="none" stroke="var(--primary)" strokeDasharray="4 4" />
-      <circle cx="210" cy="210" r="4" fill="var(--signal)" />
+      <circle cx="210" cy="210" r="4" fill="var(--primary)" />
       <path d="M160 168h30M230 252h30" stroke="var(--primary)" strokeOpacity=".6" />
       <text x="20" y="34" fill="var(--primary)" fontFamily="JetBrains Mono" fontSize="11" letterSpacing="2">FLOWVOLT // VIEW {`0${view + 1}`}</text>
       <text x="20" y="400" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">PRODUCT IMAGE — COMING SOON</text>
