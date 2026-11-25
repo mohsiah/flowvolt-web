@@ -31,10 +31,10 @@ function Placeholder({ view }: { view: number }) {
           <stop offset="1" stopColor="var(--primary)" stopOpacity=".15" />
         </linearGradient>
       </defs>
-      <rect width="420" height="420" fill="var(--secondary)" />
+      <rect width="420" height="420" fill="var(--background)" stroke="var(--ink)" />
       <rect width="420" height="420" fill={`url(#g${view})`} />
       <rect x="0" y="180" width="420" height="60" fill={`url(#p${view})`} />
-      <rect x="140" y="150" width="140" height="120" rx="10" fill="var(--background)" stroke="var(--primary)" strokeWidth="1.5" />
+      <rect x="140" y="150" width="140" height="120" rx="10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="1.5" />
       <circle cx="210" cy="210" r="22" fill="none" stroke="var(--primary)" strokeDasharray="4 4" />
       <circle cx="210" cy="210" r="4" fill="var(--signal)" />
       <path d="M160 168h30M230 252h30" stroke="var(--primary)" strokeOpacity=".6" />
@@ -78,7 +78,7 @@ export function ProductAssemble() {
     <div ref={ref} className="relative" style={{ height: `${STEPS.length * 110}vh` }}>
       <div className="sticky top-0 flex h-screen items-center">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-[1fr_auto]">
-          <div className="relative min-h-[260px]">
+          <div className="relative min-h-[380px]">
             {STEPS.map((s, i) => (
               <div
                 key={s.k}
@@ -86,8 +86,8 @@ export function ProductAssemble() {
                 style={{ opacity: i === idx ? 1 - scatter * 0.9 : 0, transform: `translateY(${i === idx ? scatter * 16 : i < idx ? -24 : 24}px)` }}
                 aria-hidden={i !== idx}
               >
-                <p className="label-mono">Step {s.k} / 03</p>
-                <h3 className="mt-4 font-display text-3xl font-semibold md:text-4xl">{s.title}</h3>
+                <p className="font-display text-8xl font-medium tracking-[-0.05em] text-primary">{s.k}<span className="text-2xl text-muted-foreground"> / 03</span></p>
+                <h3 className="mt-4 font-display text-3xl font-medium tracking-[-0.03em] md:text-5xl">{s.title}</h3>
                 <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
             ))}
