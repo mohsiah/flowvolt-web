@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { RippleField } from "@/components/RippleField";
 import { HeroSchematic } from "@/components/HeroSchematic";
 import { ProductAssemble } from "@/components/ProductAssemble";
 
@@ -59,23 +58,9 @@ function SectionHead({ id, tag, title }: { id: string; tag: string; title: strin
   );
 }
 
-function Ticker() {
-  const items = ["Non-invasive", "Clip-on install", "Zone-level alerts", "Persistent-anomaly detection", "Built for managed buildings", "Evidence + confidence", "Student-led · YOUVA"];
-  const row = [...items, ...items];
-  return (
-    <div className="overflow-hidden bg-primary py-3 text-primary-foreground">
-      <div className="marquee flex w-max gap-10 font-mono text-xs uppercase tracking-[0.2em]">
-        {row.map((t, i) => <span key={i} className="flex items-center gap-10">{t}<span className="opacity-60">✦</span></span>)}
-      </div>
-    </div>
-  );
-}
-
 function Index() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-20" />
-      <RippleField />
 
       <header className="sticky top-0 z-30 border-b border-ink bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
@@ -91,7 +76,7 @@ function Index() {
       {/* Hero */}
       <section id="top" className="mx-auto max-w-[1400px] px-6 pt-10">
         <div className="flex justify-between border-b border-ink pb-3 font-mono text-[11px] uppercase tracking-[0.18em]">
-          <span>YOUVA / Project 01<span className="caret">_</span></span>
+          <span>YOUVA / Project 01</span>
           <span className="hidden md:inline">Water-network monitoring</span>
           <span>Est. 2026</span>
         </div>
@@ -110,12 +95,10 @@ function Index() {
           </div>
           <HeroSchematic />
         </div>
-        <h1 className="flex items-end justify-between border-t border-ink pt-4 font-display text-[19vw] leading-[0.78] font-bold tracking-[-0.06em] lg:text-[16.5rem]">
+        <h1 className="flex items-end justify-between border-t border-ink pt-4 font-display text-[19vw] leading-[0.78] font-bold tracking-[-0.06em] pb-10 lg:text-[16.5rem]">
           <span>Flow<span className="text-stroke">Volt</span></span>
         </h1>
-        <p className="mt-4 pb-10 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">↳ Move your cursor gently — the water follows.</p>
       </section>
-      <Ticker />
 
       {/* Why */}
       <section id="why" className="mx-auto max-w-6xl px-6 py-28">
