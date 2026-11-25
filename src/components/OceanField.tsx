@@ -34,11 +34,11 @@ export function OceanField() {
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
-      const horizon = h * 0.42;
+      const horizon = -h * 0.02;
       for (let r = 0; r < ROWS; r++) {
         const z = r / (ROWS - 1); // 0 far, 1 near
         const persp = 0.25 + z * z * 1.4;
-        const baseY = horizon + Math.pow(z, 1.6) * (h * 0.66);
+        const baseY = horizon + Math.pow(z, 1.5) * (h * 1.06);
         ctx.globalAlpha = 0.05 + z * 0.32;
         ctx.beginPath();
         for (let c = 0; c <= COLS; c++) {
