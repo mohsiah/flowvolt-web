@@ -12,7 +12,11 @@ export function OceanField() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, dpr = 1, raf = 0;
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0 };
-    const color = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "oklch(0.82 0.13 210)";
+    const readColor = () => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "oklch(0.82 0.13 210)";
+    let color = readColor();
+    // the wave field picks up the accent colour again whenever the theme flips
+    const themeWatch = new MutationObserver(() => { color = readColor(); });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,6 +70,7 @@ export function OceanField() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      themeWatch.disconnect();
     };
   }, []);
 

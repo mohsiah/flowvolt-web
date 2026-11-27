@@ -33,6 +33,8 @@
   --color-signal: var(--signal);
   --color-line: var(--line);
   --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
 }
 
 :root {
@@ -59,6 +61,37 @@
   --input: oklch(0.18 0.02 255 / 0.2);
   --ring: oklch(0.52 0.2 258);
   --ink: oklch(0.24 0.018 255);
+  --panel: var(--ink);
+  --panel-foreground: var(--background);
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.165 0.014 255);
+  --foreground: oklch(0.93 0.006 250);
+  --card: oklch(0.205 0.017 255);
+  --card-foreground: oklch(0.93 0.006 250);
+  --popover: oklch(0.2 0.017 255);
+  --popover-foreground: oklch(0.93 0.006 250);
+  --primary: oklch(0.76 0.1 222);
+  --primary-foreground: oklch(0.16 0.014 255);
+  --secondary: oklch(0.24 0.016 255);
+  --secondary-foreground: oklch(0.93 0.006 250);
+  --muted: oklch(0.235 0.016 255);
+  --muted-foreground: oklch(0.75 0.02 245);
+  --accent: oklch(0.76 0.1 222 / 0.12);
+  --accent-foreground: oklch(0.82 0.08 222);
+  --destructive: oklch(0.68 0.18 30);
+  --destructive-foreground: oklch(0.16 0.014 255);
+  --signal: oklch(0.7 0.16 35);
+  --border: oklch(0.93 0.006 250 / 0.16);
+  --line: oklch(0.93 0.006 250 / 0.36);
+  --input: oklch(0.93 0.006 250 / 0.22);
+  --ring: oklch(0.76 0.1 222);
+  --ink: oklch(0.93 0.006 250);
+  --panel: oklch(0.235 0.018 255);
+  --panel-foreground: oklch(0.93 0.006 250);
 }
 
 @layer base {

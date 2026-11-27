@@ -59,6 +59,33 @@ function SectionHead({ id, tag, title }: { id: string; tag: string; title: strin
   );
 }
 
+const THEME_KEY = "youva-theme";
+
+/** Light / dark switch. Dark is the default; the choice is remembered. */
+function ThemeToggle() {
+  const [dark, setDark] = useState(true);
+
+  useEffect(() => {
+    setDark(localStorage.getItem(THEME_KEY) !== "light");
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+  }, [dark]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => setDark((d) => !d)}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      className="shrink-0 rounded-full border border-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
+    >
+      {dark ? "Dark" : "Light"}
+    </button>
+  );
+}
+
 function Index() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
@@ -66,12 +93,13 @@ function Index() {
 
       <header className="sticky top-0 z-30 border-b border-ink bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
-          <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold tracking-[0.2em]"><span className="grid h-6 w-6 place-items-center bg-ink text-[10px] text-background">Y</span>YOUVA</a>
+          <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold tracking-[0.2em]"><span className="grid h-6 w-6 place-items-center bg-panel text-[10px] text-panel-foreground">Y</span>YOUVA</a>
           <nav className="flex gap-1 overflow-x-auto whitespace-nowrap">
             {NAV.map(([href, label]) => (
               <a key={href} href={href} className="px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary">{label}</a>
             ))}
           </nav>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -122,7 +150,7 @@ function Index() {
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="flex items-baseline justify-between">
                     <span className="font-display text-5xl font-semibold text-primary">{n}</span>
-                    <span className="font-mono text-[10px] text-muted-foreground">0{i + 1}</span>
+                    <span className="font-mono text-[10px] text-muted-foreground dark:text-primary">0{i + 1}</span>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed">{t}</p>
                   <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-block font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-primary">↗ {src}</a>
@@ -198,10 +226,10 @@ function Index() {
 
       {/* Goal */}
       <section id="goal" className="mx-auto max-w-6xl px-6 py-28">
-        <Reveal className="rounded-3xl bg-ink p-10 text-background md:p-16">
-          <span className="label-mono text-background/60">// Final Goal</span>
+        <Reveal className="rounded-3xl border border-primary/25 bg-panel p-10 text-panel-foreground md:p-16">
+          <span className="label-mono text-background/60 dark:text-primary">// Final Goal</span>
           <p className="mt-6 font-display text-2xl font-medium leading-snug md:text-4xl">Our final goal is to make practical innovation reachable: to build sustainable technology that helps people protect essential resources, improves the way buildings are managed, and gives young people a launchpad for turning meaningful ideas into real ventures.</p>
-          <p className="mt-8 max-w-2xl leading-relaxed text-background/70">FlowVolt is our first step toward that goal. Through YOUVA, we are building technology that is practical enough to use, intelligent enough to help, and honest enough to earn trust.</p>
+          <p className="mt-8 max-w-2xl leading-relaxed text-panel-foreground/70">FlowVolt is our first step toward that goal. Through YOUVA, we are building technology that is practical enough to use, intelligent enough to help, and honest enough to earn trust.</p>
         </Reveal>
       </section>
 
