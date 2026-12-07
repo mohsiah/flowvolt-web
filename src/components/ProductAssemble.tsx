@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const STEPS = [
-  { k: "01", title: "It clips on from the outside.", body: "FlowVolt attaches externally to existing water pipes instead of requiring the pipe to be cut open." },
-  { k: "02", title: "It looks for behaviour that persists.", body: "It observes water-related signals and looks for persistent abnormal behaviour, such as unexpected flow after a valve is closed or a sudden change that may indicate a serious problem." },
-  { k: "03", title: "It sends a clear alert.", body: "When an unusual pattern is detected, FlowVolt is designed to provide a clear alert containing the affected zone, supporting evidence, confidence level, and recommended next action." },
+  { k: "01", title: "It clips on. No pipe cutting.", body: "FlowVolt attaches to the outside of existing water pipes, so there is no need to cut them open." },
+  { k: "02", title: "It notices patterns that don’t look right.", body: "It observes water-related signals and looks for persistent abnormal behaviour—such as unexpected flow after a valve is closed, or a sudden change that may point to a serious problem." },
+  { k: "03", title: "It tells the team where to start.", body: "When it detects an unusual pattern, FlowVolt is designed to send a clear alert with the affected zone, supporting evidence, confidence level and recommended next action." },
 ];
 
 const N = 6;
