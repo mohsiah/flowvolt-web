@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const STEPS = [
   { k: "01", title: "It clips on. No pipe cutting.", body: "FlowVolt attaches to the outside of existing water pipes, so there is no need to cut them open." },
-  { k: "02", title: "It notices patterns that don’t look right.", body: "It observes water-related signals and looks for persistent abnormal behaviour—such as unexpected flow after a valve is closed, or a sudden change that may point to a serious problem." },
+  { k: "02", title: "It notices patterns that don’t look right.", body: "It observes water-related signals and looks for persistent abnormal behaviour - such as unexpected flow after a valve is closed, or a sudden change that may point to a serious problem." },
   { k: "03", title: "It tells the team where to start.", body: "When it detects an unusual pattern, FlowVolt is designed to send a clear alert with the affected zone, supporting evidence, confidence level and recommended next action." },
 ];
 
@@ -39,7 +39,7 @@ function Placeholder({ view }: { view: number }) {
       <circle cx="210" cy="210" r="4" fill="var(--primary)" />
       <path d="M160 168h30M230 252h30" stroke="var(--primary)" strokeOpacity=".6" />
       <text x="20" y="34" fill="var(--primary)" fontFamily="JetBrains Mono" fontSize="11" letterSpacing="2">FLOWVOLT // VIEW {`0${view + 1}`}</text>
-      <text x="20" y="400" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">PRODUCT IMAGE — COMING SOON</text>
+      <text x="20" y="400" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="10" letterSpacing="2">PRODUCT IMAGE - COMING SOON</text>
       <text x="400" y="400" textAnchor="end" fill="var(--muted-foreground)" fontFamily="JetBrains Mono" fontSize="10">420×420</text>
     </svg>
   );

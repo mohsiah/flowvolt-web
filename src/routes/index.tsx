@@ -9,7 +9,7 @@ import { BuildingZonesDiagram } from "@/components/BuildingZonesDiagram";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "YOUVA FlowVolt — Early warning for building water networks" },
+      { title: "YOUVA FlowVolt - Early warning for building water networks" },
       { name: "description", content: "FlowVolt clips onto existing pipes and helps maintenance teams notice unusual water behaviour earlier and know which zone to inspect first." },
       { property: "og:title", content: "YOUVA FlowVolt" },
       { property: "og:description", content: "Notice small changes in your building’s water before they become major damage." },
@@ -118,7 +118,7 @@ function Index() {
               Notice small changes in your building’s water <span className="text-primary">before they become major damage.</span>
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-              FlowVolt is a non-invasive monitoring system for apartment buildings, housing societies and managed properties. It clips onto existing pipes and helps your maintenance team know which zone to check first—without cutting into the plumbing.
+              FlowVolt is a non-invasive monitoring system for apartment buildings, housing societies and managed properties. It clips onto existing pipes and helps your maintenance team know which zone to check first - without cutting into the plumbing.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#flowvolt" className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary px-7 font-mono text-xs uppercase tracking-[0.16em] text-background transition hover:bg-ink">How FlowVolt works <span className="transition group-hover:translate-x-1">→</span></a>
@@ -138,16 +138,16 @@ function Index() {
         <Reveal className="mt-12"><WaterPathDiagram /></Reveal>
         <div className="mt-12 grid gap-10 md:grid-cols-[180px_1.2fr_1fr]"><div />
           <Reveal className="space-y-5 leading-relaxed text-muted-foreground">
-            <p>Non-revenue water, or NRW, is water that enters a supply system but is lost, unbilled, or otherwise unaccounted for before it creates value for the customer. The World Bank reports that around 40% of water in urban water supply systems is lost as non-revenue water—roughly US$14 billion in lost annual revenue for utilities worldwide.</p>
-            <p>And the cost goes beyond money. Leaked water still needs to be treated, pumped and distributed. In Europe and Central Asia, the World Bank reports that water-service energy intensity increases by about 1.5–3% for every 1% of water lost as NRW. Reducing avoidable losses can support water security, utility finances, reliable service and energy efficiency at the same time.</p>
+            <p>Non-revenue water, or NRW, is water that enters a supply system but is lost, unbilled, or otherwise unaccounted for before it creates value for the customer. The World Bank reports that around 40% of water in urban water supply systems is lost as non-revenue water - roughly US$14 billion in lost annual revenue for utilities worldwide.</p>
+            <p>And the cost goes beyond money. Leaked water still needs to be treated, pumped and distributed. In Europe and Central Asia, the World Bank reports that water-service energy intensity increases by about 1.5-3% for every 1% of water lost as NRW. Reducing avoidable losses can support water security, utility finances, reliable service and energy efficiency at the same time.</p>
             <p>FlowVolt cannot solve NRW on its own, and we won’t pretend it can. Our focus is narrower and practical: help managed buildings notice unusual water behaviour earlier, identify the zone to inspect, and give maintenance teams clearer evidence before a small problem becomes a major loss. Better information can lead to faster investigation, less unnecessary disruption and more responsible water management.</p>
-            <p>The wider challenge is growing too. A 2025 World Bank report estimated that the world is losing 324 billion cubic metres of freshwater stored in land systems every year—enough to meet the annual needs of approximately 280 million people. This is broader than NRW and is not a FlowVolt-specific impact claim. It is a reminder that better water management and practical monitoring deserve attention.</p>
+            <p>The wider challenge is growing too. A 2025 World Bank report estimated that the world is losing 324 billion cubic metres of freshwater stored in land systems every year - enough to meet the annual needs of approximately 280 million people. This is broader than NRW and is not a FlowVolt-specific impact claim. It is a reminder that better water management and practical monitoring deserve attention.</p>
           </Reveal>
           <div className="space-y-4">
             {[
               ["~40%", "of water in urban water supply systems is lost as non-revenue water.", "World Bank, 2024", SOURCES[0][1]],
               ["US$14B", "lost in annual revenue by utilities, globally.", "World Bank, NRW tools", SOURCES[1][1]],
-              ["1.5–3%", "more energy per unit of water for every 1% lost as NRW, in Europe and Central Asia.", "World Bank, 2025", SOURCES[2][1]],
+              ["1.5-3%", "more energy per unit of water for every 1% lost as NRW, in Europe and Central Asia.", "World Bank, 2025", SOURCES[2][1]],
             ].map(([n, t, src, href], i) => (
               <Reveal key={n}>
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
@@ -202,11 +202,11 @@ function Index() {
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           <Reveal className="space-y-5 leading-relaxed text-muted-foreground">
             <p className="text-foreground">YOUVA is an emerging technology company developing practical solutions for smarter, more sustainable buildings.</p>
-            <p>We’re curious by nature. We like finding connections others might miss, then turning those connections into useful ideas. We believe in playing to win—with integrity and dignity. A scoreline doesn’t define anyone’s worth, but victory still matters: it reflects preparation, teamwork, discipline and the courage to pursue excellence. We want young people to compete wholeheartedly, respect others, and measure success not only by the outcome, but by how they achieve it.</p>
+            <p>We’re curious by nature. We like finding connections others might miss, then turning those connections into useful ideas. We believe in playing to win - with integrity and dignity. A scoreline doesn’t define anyone’s worth, but victory still matters: it reflects preparation, teamwork, discipline and the courage to pursue excellence. We want young people to compete wholeheartedly, respect others, and measure success not only by the outcome, but by how they achieve it.</p>
           </Reveal>
           <Reveal className="space-y-5 leading-relaxed text-muted-foreground">
             <p className="font-display text-5xl font-bold tracking-[-0.04em] text-primary">Let’s build something that matters.</p>
-            <p>No one starts with a guide. Everyone has a first time—and sometimes a second or third. What matters is passion, aptitude and the persistence to keep going. We’re here to learn, try and build together.</p>
+            <p>No one starts with a guide. Everyone has a first time - and sometimes a second or third. What matters is passion, aptitude and the persistence to keep going. We’re here to learn, try and build together.</p>
             <p>Water monitoring is our first project. By helping buildings notice unusual water behaviour before it becomes major damage, we hope to reduce water loss, emergency repair work and unnecessary disruption.</p>
           </Reveal>
         </div>
@@ -217,7 +217,7 @@ function Index() {
         <SectionHead id="004" tag="Team YOUVA" title="Students learning by solving real problems." />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {[
-            "Team YOUVA is a student-led innovation team using technology, research and thoughtful design to work on practical problems. Over time, we want to grow across economics, STEM and entrepreneurship—and become a launchpad for millions of dreams.",
+            "Team YOUVA is a student-led innovation team using technology, research and thoughtful design to work on practical problems. Over time, we want to grow across economics, STEM and entrepreneurship - and become a launchpad for millions of dreams.",
             "We don’t believe the best idea has to be the most complicated one. It should understand a real problem, use evidence carefully, and become something people can actually use.",
             "We want to make a difference and build something sustainable enough to reach the people who need it. Even the strongest idea has limited value if it cannot attract a paying client or create a viable path forward. That is what we’re training ourselves to do: turn meaningful ideas into solutions people trust, use and choose to support.",
             "We bring curiosity, engineering, research, creativity and persistence to the same table. We learn by building, testing, questioning our assumptions and improving one step at a time.",
