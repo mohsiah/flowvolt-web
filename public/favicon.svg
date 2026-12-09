@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="YOUVA">
+  <rect width="64" height="64" rx="14" fill="#10161f"/>
+  <g fill="none" stroke="#6ecbe8" stroke-linecap="round">
+    <path d="M8 26c6-9 12-9 18 0s12 9 18 0 10-7 12-4" stroke-width="7"/>
+    <path d="M8 44c6-9 12-9 18 0s12 9 18 0 10-7 12-4" stroke-width="7" opacity="0.6"/>
+  </g>
+</svg>
